@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ===== BOTÓN NEÓN ===== */
+.btn-neon{
+  padding: 18px 40px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  background: #ff0000;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow:
+    0 0 10px #ff0000,
+    0 0 25px #ff0000,
+    0 0 50px #ff0000;
+}
+.btn-neon:hover{
+  box-shadow:
+    0 0 15px #ff3333,
+    0 0 35px #ff3333,
+    0 0 70px #ff3333;
+}
+
+/* ===== LAYOUT ===== */
+html, body{
+  margin: 0;
+  padding: 0;
+  background: black; /* FONDO NEGRO AQUÍ */
+}
+
+#lightning {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.contenido{
+  position: relative;
+  z-index: 2;
+}
+
+.contenedor{
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.producto{
+  max-width: 380px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.producto img{
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 15px;
+}
+.faq {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 15px;
+}
+
+.faq-item {
+  margin-bottom: 15px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 0, 0, 0.4);
+}
+
+.faq-question {
+  width: 100%;
+  background: black;
+  color: #fff;
+  padding: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question:hover {
+  background: #111;
+}
+
+.arrow {
+  color: red;
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+
+.faq-answer {
+  background: #0b0b0b;
+  color: #ddd;
+  padding: 0 18px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* cuando está abierto */
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding: 18px;
+}
+
+.faq-item.active .arrow {
+  transform: rotate(180deg);
+}
+.btn-hex {
+  display: block;
+  margin: 32px auto;
+  
+  /* MÁS DELGADO */
+  padding: 14px 68px;
+  
+  background: #19ff8a;
+  /* verde exacto */
+  color: #000;
+  
+  font-size: 16px;
+  /* un poco más fino */
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  text-align: center;
+  
+  border: none;
+  cursor: pointer;
+  
+  /* misma forma hexagonal */
+  clip-path: polygon(6% 0%,
+      94% 0%,
+      100% 50%,
+      94% 100%,
+      6% 100%,
+      0% 50%);
+  
+  /* 🔥 BRILLO NEÓN */
+  box-shadow:
+    0 0 10px rgba(25, 255, 138, 0.9),
+    0 0 22px rgba(25, 255, 138, 0.7),
+    0 0 40px rgba(25, 255, 138, 0.5);
+  
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+/* hover más futurista */
+.btn-hex:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 15px rgba(25, 255, 138, 1),
+    0 0 35px rgba(25, 255, 138, 0.9),
+    0 0 65px rgba(25, 255, 138, 0.8);
+}
+
+/* al presionar */
+.btn-hex:active {
+  transform: scale(0.95);
+}
+.footer-float {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  
+  border-top: 2px solid #19ff8a;
+  
+  padding: 10px 14px;
+  text-align: center;
+  
+  box-shadow:
+    0 -5px 20px rgba(25, 255, 138, 0.25);
+}
+
+.footer-float .creator {
+  font-size: 14px;
+  font-weight: 800;
+  color: #19ff8a;
+  letter-spacing: 1px;
+}
+
+.footer-float .support {
+  font-size: 12px;
+  color: #e0e0e0;
+  margin-top: 4px;
+}
+
+.footer-float .support a {
+  color: #19ff8a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-float .support a:hover {
+  text-decoration: underline;
+}
+.footer-final {
+  margin-top: 80px;
+  padding: 16px 18px;
+  
+  background: linear-gradient(135deg, #3b00ff, #7a00ff);
+  border-radius: 18px;
+  
+  text-align: center;
+  font-family: Arial, sans-serif;
+  
+  box-shadow:
+    0 0 12px rgba(122, 0, 255, 0.9),
+    0 0 30px rgba(59, 0, 255, 0.8),
+    0 0 60px rgba(122, 0, 255, 0.6);
+  
+  border: 1px solid rgba(180, 120, 255, 0.6);
+}
+
+.footer-final .creator {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.8),
+    0 0 12px rgba(180, 120, 255, 0.9);
+}
+
+.footer-final .support {
+  color: #e0d7ff;
+  font-size: 12px;
+  margin-top: 6px;
+  line-height: 1.4;
+  text-shadow:
+    0 0 6px rgba(122, 0, 255, 0.8);
+}
+.video-box{
+  width: 100%;
+  max-width: 380px;
+  margin: 40px auto;
+  border-radius: 14px;
+  overflow: hidden;
+
+  box-shadow:
+    0 0 15px rgba(255,0,0,0.6),
+    0 0 35px rgba(255,0,0,0.4);
+}
+
+.video-box iframe {
+  width: 100%;
+  height: 215px;
+  border-radius: 14px;
+  display: block;
+}
+.video-box{
+  position: relative;
+  z-index: 5; /* más alto que el canvas */
+}
+.video-box {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+}
+
+.video-box iframe {
+  width: 100%;
+  height: 220px;
+  display: none;
+  border-radius: 14px;
+}
+
+.video-cover {
+  position: relative;
+  cursor: pointer;
+}
+
+.video-cover img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 60px;
+  color:red;
+  text-shadow: 0 0 25px red;
+}
+
+.titulo-neon-azul {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 25px 10px 18px;
+  color: #00eaff;
+  text-transform: uppercase;
+
+  text-shadow:
+    0 0 5px #00eaff,
+    0 0 12px #00eaff,
+    0 0 25px #0077ff,
+    0 0 45px #0044ff;
+
+  animation: fuegoAzul 1.8s infinite alternate;
+}
+
+@keyframes fuegoAzul {
+  0% {
+    text-shadow:
+      0 0 5px #00eaff,
+      0 0 12px #00eaff,
+      0 0 25px #0077ff;
+  }
+  100% {
+    text-shadow:
+      0 0 10px #00ffff,
+      0 0 25px #00aaff,
+      0 0 50px #0055ff;
+  }
+}
+.titulo-neon-azul {
+  position: relative;
+  z-index: 5;
+}
+.titulo-bloque{
+  margin: 35px auto 25px;
+  padding: 22px 28px;
+  max-width: 92%;
+  text-align: center;
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0,140,255,0.35),
+    rgba(0,255,255,0.18)
+  );
+
+  box-shadow:
+    0 0 20px rgba(0,180,255,1),
+    0 0 45px rgba(0,90,255,1),
+    0 0 80px rgba(0,60,255,0.9),
+    inset 0 0 30px rgba(0,220,255,0.6);
+
+  border: 2px solid rgba(0,220,255,0.6);
+}
+
+.titulo-bloque span{
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #00f0ff;
+  text-transform: uppercase;
+
+  text-shadow:
+    0 0 8px #00f0ff,
+    0 0 20px #00f0ff,
+    0 0 45px #0088ff,
+    0 0 80px #0044ff,
+    0 0 120px #0022ff;
+
+  animation: fuegoAzul 1.2s infinite alternate;
+}
+
+@keyframes fuegoAzul{
+  from{
+    text-shadow:
+      0 0 10px #00f0ff,
+      0 0 30px #00bfff,
+      0 0 60px #0066ff,
+      0 0 90px #0033ff;
+  }
+  to{
+    text-shadow:
+      0 0 15px #00ffff,
+      0 0 45px #00ccff,
+      0 0 85px #0055ff,
+      0 0 130px #001aff;
+  }
+}
+.vendedores {
+  margin-top: 30px;
+}
+
+.titulo-vendedores {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #00ffcc;
+  font-weight: bold;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #0d0d0d, #1a1a1a);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.card img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 2px solid #00ffcc;
+}
+
+.nombre {
+  flex: 1;
+  margin-left: 12px;
+  font-weight: bold;
+  color: white;
+}
+
+.btn-wsp {
+  background: #25D366;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn-wsp:hover {
+  transform: scale(1.05);
+}
+</style>
+</head>
+<div class="video-box">
+  <iframe
+    src="https://www.youtube.com/embed/LS1_urYRZz4"
+    title="🚨 ¡DEJA DE PERDER YA! La solución que NADIE te dice en Free Fire"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
+<div class="video-box">
+  <div class="video-cover" onclick="playVideo()">
+    <img src="https://jfx-sensi.neocities.org/BBE4BE9A-ECAC-4706-A757-8F99A276230F.png" alt="Portada video">
+    <div class="play-btn">▹</div>
+  </div>
+
+  <iframe
+    id="ytVideo"
+    src="https://www.youtube.com/embed/LS1_urYRZz4?enablejsapi=1"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+</div>
+<button class="btn-hex" onclick="scrollToFinal()">
+  DESPLAZAR PARA ABAJO
+</button>
+<!-- CANVAS DE RAYOS -->
+<canvas id="lightning"></canvas>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+  <div class="titulo-bloque">
+  <span>JFX STORE🛍️</span>
+</div>
+  <div class="contenedor">
+    <div class="producto">
+      <img src="https://jfx-sensi.neocities.org/Auxiliosdisponibles.jpeg">
+    </div>
+    
+    <div class="producto">
+  <img src="https://jfx-sensi.neocities.org/9C1824C3-E008-491C-98EF-AE55E2A33C06.jpeg">
+    <a href="https://wa.me/527531107971?text=Me%20interesa%20el%20auxilio%20de%2025%20usd%20JFX%20INYECT%20%C2%BFpodr%C3%ADas%20mostrarme%20cu%C3%A1l%20es%3F%20%C2%BFCu%C3%A1l%20ser%C3%ADa%20el%20m%C3%A9todo%20de%20pago%3F"
+     class="btn-neon"
+     target="_blank">
+     adquirir JFX STORE
+  </a>
+</div>
+
+<div class="producto">
+  <img src="https://jfx-sensi.neocities.org/B1D35364-803E-4FD3-8E99-40D101ECD5C7.jpeg">
+    <a href="https://wa.me/527531107971?text=Hola%20me%20interesa%20el%20calibrador%20de%20mira%20%C2%BFpodr%C3%ADan%20mostrarme%20cu%C3%A1l%20es%20y%20cu%C3%A1l%20ser%C3%ADa%20el%20m%C3%A9todo%20de%20pago%3F"
+     class="btn-neon"
+     target="_blank">
+     adquirir JFX STORE
+  </a>
+</div>
+
+<div class="producto">
+  <img src="https://jfx-sensi.neocities.org/B40C1CE6-7BAF-477C-9F88-7C0E84C40D38.jpeg">
+    <a href="https://wa.me/527531107971?text=Hola%20me%20interesa%20el%20auxilio%20AUXINYECT%20%C2%BFpodr%C3%ADan%20mostrarme%20cu%C3%A1l%20es%20y%20cu%C3%A1l%20ser%C3%ADa%20el%20m%C3%A9todo%20de%20pago%3F"
+     class="btn-neon"
+     target="_blank">
+     adquirir JFX STORE
+  </a>
+</div>
+
+<div class="producto">
+  <img src="https://jfx-sensi.neocities.org/C086F9FF-7499-4D4F-984F-C58575A7236C.jpeg">
+  <a href="https://wa.me/527531107971?text=Hola%20me%20interesa%20el%20auxilio%20de%20mira%20elite%20%C2%BFpodr%C3%ADan%20mostrarme%20cu%C3%A1l%20es%20y%20cu%C3%A1l%20ser%C3%ADa%20el%20m%C3%A9todo%20de%20pago%3F"
+     class="btn-neon"
+     target="_blank">
+     adquirir JFX STORE
+  </a>
+</div>
+<div class="producto">
+  <img src="https://jfx-sensi.neocities.org/E811521F-22C0-4046-9749-EDCD73C7A062.jpeg">
+    <a href="https://wa.me/527531107971?text=Hola%20me%20interesa%20el%20auxilio%20de%20mira%20competitivo%20%C2%BFpodr%C3%ADan%20mostrarme%20cu%C3%A1l%20es%20y%20cu%C3%A1l%20ser%C3%ADa%20el%20m%C3%A9todo%20de%20pago%3F"
+     class="btn-neon"
+     target="_blank">
+     adquirir JFX STORE
+  </a>
+</div>
+
+</div>
+<div class="producto">
+  <img src="https://jfx-sensi.neocities.org/EA25C221-7C5F-4688-9441-4ED62EF1FFF1.jpeg">
+    <a href="https://wa.me/527531107971?text=Hola%20me%20interesa%20un%20Headtrick%20%C2%BFCu%C3%A1l%20ser%C3%ADa%20el%20m%C3%A9todo%20de%20pago%3F"
+     class="btn-neon"
+     target="_blank">
+     adquirir JFX STORE
+  </a>
+</div>
+
+
+
+   <div class="producto">
+  <img src="https://jfx-sensi.neocities.org/7A632B91-B1B9-4F7F-A587-AFC9C65D5F4B.jpeg">
+  <a href="https://wa.me/527531107971?text=Hola%20me%20interesa%20(escribe%20el%20producto%20ej.%20Modificaci%C3%B3n%20iOS)%20%C2%BFCu%C3%A1l%20ser%C3%ADa%20el%20m%C3%A9todo%20de%20pago%3F"
+     class="btn-neon"
+     target="_blank">
+     adquirir JFX STORE
+  </a>
+</div>
+
+<div class="producto" id="final">
+  <img src="https://jfx-sensi.neocities.org/82D086A0-9E94-4B3C-A4DF-FBD467DD0634.jpeg">
+  <a href="https://wa.me/527531107971?text=Hola%20me%20interesa%20un%20producto%20personalizado%20(escribe%20el%20nombre%20del%20producto)%20%C2%BFc%C3%B3mo%20ser%C3%ADa%20y%20qu%C3%A9%20m%C3%A9todo%20de%20pago%3F"
+     class="btn-neon"
+     target="_blank">
+     adquirir JFX STORE
+  </a>
+</div>
+
+<div class="producto" id="final">
+  <img src="https://jfx-sensi.neocities.org/37DA0187-768C-4FAB-BE5B-A9D631D3BBDB.png">
+  <a href="https://wa.me/527531107971?text=Hola%2C%20me%20interesa%20formar%20parte%20de%20SENSI%20JFX.%20Tengo%20experiencia%20en%20(escribe%20qu%C3%A9%20sabes%20hacer)%20y%20me%20gustar%C3%ADa%20saber%20si%20hay%20oportunidad%20de%20colaborar.%20%C2%BFQu%C3%A9%20requisitos%20debo%20cumplir%3F"
+     class="btn-neon"
+     target="_blank">
+     adquirir JFX STORE
+  </a>
+</div>
+
+<div class="faq">
+  
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Eso es hack and cheat?
+      <span class="arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      No es hack ni cheat.
+Fue desarrollado únicamente como una herramienta de ayuda legal, enfocada en mejorar la experiencia del usuario sin alterar el sistema ni romper reglas. Todo funciona dentro de parámetros seguros, optimizando rendimiento, precisión y estabilidad. Nuestro objetivo es calidad, confianza y resultados reales.
+    </div>
+  </div>
+  
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Puedo tomar black list?
+      <span class="arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+     No. Nuestro sistema está diseñado para ser seguro y discreto, evitando riesgos innecesarios. No altera archivos sensibles ni realiza acciones indebidas, por lo que puedes usarlo con tranquilidad. Priorizamos la seguridad, estabilidad y confianza en todo momento.
+    </div>
+  </div>
+  
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Cómo obtendré acceso a la aplicación?
+      <span class="arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      Cuando se complete su compra, recibirá el acceso (usuario y contraseña) o el producto comprado lo recibira en su correo electrónico inmediatamente. Revise el mismo correo usado en la compra, incluyendo la carpeta de spam.
+    </div>
+  </div>
+  
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Cómo hablar con el soporte?
+      <span class="arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      El único medio de contacto con soporte es por tiktok <b>@jfx_bann</b> o por email:
+      <b>suportjfxstore@gamail.com</b>.
+      Para que te llamen por WhatsApp, debes colocar correctamente tu número o correo electronico al momento del pago.
+    </div>
+  </div>
+  
+</div>
+<div class="footer-final">
+  <div class="creator">creador jfx_bann 👑</div>
+  <div class="support">
+    Si tienes problemas con la página web contáctate al +52 753 110 7971
+  </div>
+<!-- BOTÓN -->
+<div class="vendedores">
+  
+  <div class="titulo-vendedores">✅ Vendedores Certificuados</div>
+  
+  <div class="card">
+    <img src="https://jfx-sensi.neocities.org/6B8AC9CB-76A3-4F03-A897-9E010D1A8AC1.png">
+    <div class="nombre">jfx_bann</div>
+    <a href="https://wa.me/527531107971?text=Hola%20quiero%20información%20de%20JFX%20STORE" class="btn-wsp" target="_blank">WhatsApp</a>
+  </div>
+  
+  <div class="card">
+    <img src="https://jfx-sensi.neocities.org/a182c651-f20a-499e-85a6-1cf640cc480f.jpeg">
+    <div class="nombre">JG-BANN</div>
+    <a href="https://wa.me/524251262281?text=Hola%20quiero%20información%20de%20JFX%20STORE" class="btn-wsp" target="_blank">WhatsApp</a>
+  </div>
+  
+</div>
+<!-- SCRIPT DE RAYOS (NO PINTA FONDO) -->
+<script>
+  const canvas = document.getElementById("lightning");
+  const ctx = canvas.getContext("2d");
+  
+  function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+  }
+  resize();
+  addEventListener("resize", resize);
+  
+  // dibuja un rayo realista (TU MISMO ESTILO)
+  function drawLightning(x, y, segments, thickness) {
+    let px = x;
+    let py = y;
+    
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    
+    for (let i = 0; i < segments; i++) {
+      px += (Math.random() - 0.5) * 60;
+      py += Math.random() * 40 + 15;
+      ctx.lineTo(px, py);
+      
+      // ramas
+      if (Math.random() < 0.35) {
+        branch(px, py, segments / 2, thickness * 0.6);
+      }
+    }
+    
+    ctx.strokeStyle = "rgba(255,0,0,0.95)";
+    ctx.lineWidth = thickness;
+    ctx.shadowColor = "red";
+    ctx.shadowBlur = 55;
+    ctx.stroke();
+  }
+  
+  // ramas secundarias
+  function branch(x, y, segments, thickness) {
+    let bx = x;
+    let by = y;
+    
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    
+    for (let i = 0; i < segments; i++) {
+      bx += (Math.random() - 0.5) * 40;
+      by += Math.random() * 30;
+      ctx.lineTo(bx, by);
+    }
+    
+    ctx.strokeStyle = "rgba(255,80,80,0.7)";
+    ctx.lineWidth = thickness;
+    ctx.shadowBlur = 35;
+    ctx.stroke();
+  }
+  
+  // animación (SIN FONDO ROJO)
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    if (Math.random() < 0.18) { // ⚡ salen más seguido
+      const cantidad = Math.floor(Math.random() * 3) + 2;
+      
+      for (let i = 0; i < cantidad; i++) {
+        const x = Math.random() * canvas.width;
+        
+        // rayo largo = se percibe más lento
+        drawLightning(x, 0, 32, 3);
+        
+        // segundo golpe del mismo rayo
+        setTimeout(() => {
+          drawLightning(
+            x + Math.random() * 60 - 30,
+            0,
+            26,
+            2
+          );
+        }, 140);
+      }
+    }
+    
+    requestAnimationFrame(animate);
+  }
+  
+  animate();
+ 
+document.querySelectorAll(".faq-question").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const item = btn.parentElement;
+    item.classList.toggle("active");
+  });
+});
+function scrollToFinal(){
+  document.getElementById("final").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+function playVideo() {
+  document.querySelector('.video-cover').style.display = 'none';
+  const iframe = document.getElementById('ytVideo');
+  iframe.style.display = 'block';
+  iframe.src += "&autoplay=1";
+}
+</script>
+
+</body>
+</html>
